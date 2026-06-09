@@ -18,7 +18,10 @@ export default function CommentBox({ threadId }: CommentBoxProps) {
     try {
       await apiFetch(`/comments/${threadId}`, {
         method: "POST",
-        body: JSON.stringify({ content: comment }),
+        body: JSON.stringify({ 
+            content: comment,
+            user_id: 1   
+        }),
       });
       setComment(""); // reset after submit
       alert("Comment submitted successfully!");

@@ -9,6 +9,7 @@ export default function LoginPage() {
   const handleLogin = async () => {
     try {
       const res = await login(username, password);
+      console.log("Login response:", res);
       if (res.token) {
         localStorage.setItem("jwt", res.token); 
         alert("Login successful!");
